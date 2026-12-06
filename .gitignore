@@ -1,3 +1,7 @@
+# Fork signing material committed on purpose: CI needs it to sign every
+# build with the same key. The key only identifies "MJPDFfox" packages.
+!keystore.properties
+!keystore/fork.jks
 signed/
 /testing/fixtures/out/
 /testing/fixtures/out-*/
