@@ -432,7 +432,7 @@ class ReaderComposition(
         { resolveReadingLayout(pref).swipeHorizontal },
         { vm.cropMarginsEnabled },
         pref::getDualPageStep,
-        { pdfThemeController.effectivePdfDarkTheme() },
+        { binding.pdfView.isNightModeEnabled },
         { readerHistory.canGoBack() },
         { readerHistory.canGoForward() },
         { readerHistory.hasTrail() },

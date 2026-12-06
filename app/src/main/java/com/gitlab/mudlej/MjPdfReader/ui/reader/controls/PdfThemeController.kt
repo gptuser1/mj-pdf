@@ -43,7 +43,7 @@ class PdfThemeController(
             showFollowsSystemDialog(onThemeChanged)
         }
         else if (hasFile()) {
-            val mode = if (pref.getPdfDarkTheme()) Preferences.themeLight else Preferences.themeDark
+            val mode = if (binding.pdfView.isNightModeEnabled) Preferences.themeLight else Preferences.themeDark
             setPdfThemeMode(mode)
             onThemeChanged()
         }
@@ -83,11 +83,12 @@ class PdfThemeController(
     }
 
     private fun setPdfThemeMode(mode: String) {
-        if (pref.getPdfPagesTheme() == mode) {
+        pref.setPdfPagesTheme(mode)
+        val darkTheme = effectivePdfDarkTheme()
+        if (binding.pdfView.isNightModeEnabled == darkTheme) {
             return
         }
-        pref.setPdfPagesTheme(mode)
-        applyPdfThemeToView(effectivePdfDarkTheme(), reloadPages = true)
+        applyPdfThemeToView(darkTheme, reloadPages = true)
     }
 
     private fun applyPdfThemeToView(darkTheme: Boolean, reloadPages: Boolean) {

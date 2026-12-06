@@ -3031,7 +3031,7 @@ public class PDFView extends RelativeLayout {
         return stampPlacementManager;
     }
 
-    boolean isNightModeEnabled() {
+    public boolean isNightModeEnabled() {
         return nightMode;
     }
 
