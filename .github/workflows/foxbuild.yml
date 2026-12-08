@@ -144,10 +144,12 @@ jobs:
           - Release variant, package `com.gitlab.mudlej.MjPdfReader.forkbyfox`
           - Signed with the repo-committed fork keystore (stable signature)
           - Native libraries built from the pinned PDFium revision with all local patches
-          - Version: ${VERSION} (versionCode ${CODE})
+          - Version: __FOX_VERSION__ (versionCode __FOX_CODE__)
           - Verify with the accompanying .sha256 file
           EOF
           )
+          NOTES="${NOTES//__FOX_VERSION__/${VERSION}}"
+          NOTES="${NOTES//__FOX_CODE__/${CODE}}"
 
           if [ "$TAG" = "ci-latest" ]; then
             PRERELEASE="--prerelease"
